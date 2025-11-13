@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Sales Records</h1>
+    <a href="{{ url_for('sales.new_sale') }}" class="btn btn-primary" style="border-radius: 0;">Record New Sale</a>
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Unit Price</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sale in sales %}
+        <tr>
+            <td>{{ sale.sale_date.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ sale.item.name }}</td>
+            <td>{{ sale.quantity_sold }}</td>
+            <td>${{ "%.2f"|format(sale.unit_price) }}</td>
+            <td>${{ "%.2f"|format(sale.total_price) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
