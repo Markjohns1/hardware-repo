@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="page-header">
+        <h1>Sales by Category</h1>
+        <div class="header-actions">
+            <a href="{{ url_for('sales.list_sales') }}" class="btn btn-secondary">
+                View All Sales
+            </a>
+            <a href="{{ url_for('sales.new_sale') }}" class="btn btn-primary">
+                New Sale
+            </a>
+        </div>
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="categorySearch" placeholder="Search categories..." 
+               class="search-input" onkeyup="filterCategories()">
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ categories|length }}</div>
+            <div class="stat-label">Categories</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ categories|sum(attribute='total_sales') }}</div>
+            <div class="stat-label">Total Sales</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">${{ "%.2f"|format(categories|sum(attribute='total_revenue')) }}</div>
+            <div class="stat-label">Total Revenue</div>
+        </div>
+    </div>
+
+    <div class="sales-categories" id="categoriesContainer">
+        {% for data in categories %}
+        <div class="category-card" onclick="showCategoryDetail('{{ data.category.name }}')">
+            <div class="category-header">
+                <div class="category-title">
+                    <h3>{{ data.category.name }}</h3>
+                    <span class="category-description">{{ data.category.description }}</span>
+                </div>
+                <span class="sales-badge">{{ data.total_sales }} sales</span>
+            </div>
+            
+            <div class="category-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Revenue</span>
+                    <span class="revenue">${{ "%.2f"|format(data.total_revenue) }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Items</span>
+                    <span class="items-count">{{ data.items_count }}</span>
+                </div>
+            </div>
+            
+            {% if data.top_items %}
+            <div class="category-items-preview">
+                <span class="preview-label">Top Items</span>
+                <div class="items-tags">
+                    {% for item in data.top_items %}
+                    <span class="item-tag">{{ item }}</span>
+                    {% endfor %}
+                    {% if data.items_count > 2 %}
+                    <span class="more-tag">+{{ data.items_count - 2 }} more</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            
+            <div class="category-action">
+                <span class="view-details">View details</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if not categories %}
+    <div class="empty-state">
+        <h3>No Sales Data</h3>
+        <p>Start making sales to see category analytics</p>
+        <a href="{{ url_for('sales.new_sale') }}" class="btn btn-primary">
+            Create First Sale
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function filterCategories() {
+    const input = document.getElementById('categorySearch');
+    const filter = input.value.toLowerCase();
+    const cards = document.querySelectorAll('.category-card');
+    
+    cards.forEach(card => {
+        const categoryName = card.querySelector('h3').textContent.toLowerCase();
+        if (categoryName.includes(filter)) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+function showCategoryDetail(categoryName) {
+    window.location.href = "/sales/?category=" + encodeURIComponent(categoryName);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,56 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="dashboard">
+    <div class="page-header">
+        <h1>Sales Records</h1>
+        <div class="header-actions">
+            <a href="{{ url_for('sales.sales_by_category') }}" class="btn btn-secondary">
+                View by Category
+            </a>
+            <a href="{{ url_for('sales.new_sale') }}" class="btn btn-primary">
+                Record New Sale
+            </a>
+        </div>
+    </div>
+    
+    <div class="dashboard-section">
+        <h2>Sales History</h2>
+        
+        {% if sales %}
+        <div class="mobile-cards">
+            {% for sale in sales %}
+            <div class="mobile-card">
+                <div class="mobile-card-header">
+                    <div>
+                        <div class="mobile-card-title">{{ sale.item.name if sale.item else 'Unknown Item' }}</div>
+                        <div class="mobile-card-category">{{ sale.sale_date.strftime('%Y-%m-%d %H:%M') }}</div>
+                    </div>
+                </div>
+                
+                <div class="mobile-card-body">
+                    <div class="mobile-card-field">
+                        <span class="mobile-card-label">Quantity</span>
+                        <span class="mobile-card-value">{{ sale.quantity_sold }}</span>
+                    </div>
+                    
+                    <div class="mobile-card-field">
+                        <span class="mobile-card-label">Unit Price</span>
+                        <span class="mobile-card-value price">${{ "%.2f"|format(sale.unit_price) }}</span>
+                    </div>
+                </div>
+                
+                <div class="mobile-card-footer">
+                    <div class="mobile-card-field">
+                        <span class="mobile-card-label">Total Sale</span>
+                        <span class="mobile-card-value profit">${{ "%.2f"|format(sale.total_price) }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p style="color: var(--text-secondary); padding: 1rem 0;">No sales records found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

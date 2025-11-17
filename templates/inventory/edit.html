@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Edit Item</h1>
+    
+    <form method="POST" id="editItemForm">
+        <div class="form-group">
+            <label for="name">Item Name</label>
+            <input type="text" id="name" name="name" value="{{ item.name }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                {% for cat in categories %}
+                <option value="{{ cat.name }}" {% if cat.name == item.category %}selected{% endif %}>{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+            <small>Don't see your category? <a href="{{ url_for('category.add_category') }}" style="color: var(--primary-blue);">Add new category</a></small>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="buying_price">Buying Price</label>
+                <input type="number" id="buying_price" name="buying_price" step="0.01" min="0" value="{{ item.buying_price }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="selling_price">Selling Price</label>
+                <input type="number" id="selling_price" name="selling_price" step="0.01" min="0" value="{{ item.selling_price }}" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity" min="0" value="{{ item.quantity }}" required>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                Update Item
+            </button>
+            <a href="{{ url_for('inventory.list_items') }}" class="btn btn-secondary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('editItemForm').addEventListener('submit', function(e) {
+    const buyPrice = parseFloat(document.getElementById('buying_price').value);
+    const sellPrice = parseFloat(document.getElementById('selling_price').value);
+    
+    if (sellPrice <= buyPrice) {
+        e.preventDefault();
+        alert('Selling price must be greater than buying price!');
+        return false;
+    }
+});
+</script>
+{% endblock %}

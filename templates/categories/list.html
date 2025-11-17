@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 1rem;
+}
+
+.data-table {
+    min-width: 600px;
+}
+</style>
+
+<div class="page-header">
+    <h1>Category Management</h1>
+    <a href="{{ url_for('category.add_category') }}" class="btn btn-primary">
+        
+        Add Category
+    </a>
+</div>
+
+<!-- MOBILE CARD VIEW -->
+<div class="mobile-cards">
+    {% for category in categories %}
+    <div class="mobile-card">
+        <div class="mobile-card-header">
+            <div>
+                <div class="mobile-card-title">{{ category.name }}</div>
+                {% if category.description %}
+                <div style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem;">{{ category.description }}</div>
+                {% endif %}
+            </div>
+            <span class="stock-badge">
+                {{ category_counts.get(category.id, 0) }}
+            </span>
+        </div>
+        
+        <div class="mobile-card-footer">
+            <div style="color: var(--text-secondary); font-size: 0.85rem;">
+                {{ category_counts.get(category.id, 0) }} items
+            </div>
+            <div class="mobile-card-actions">
+                <a href="{{ url_for('category.edit_category', id=category.id) }}" class="icon-btn icon-btn-edit" title="Edit">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                </a>
+                
+                <form method="POST" action="{{ url_for('category.delete_category', id=category.id) }}" style="display:inline; margin:0;" onsubmit="return confirm('Are you sure you want to delete this category?');">
+                    <button type="submit" class="icon-btn icon-btn-delete" title="Delete">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- DESKTOP TABLE VIEW -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin: 1.5rem 0 1rem 0;">
+    <h2 style="color: var(--text-primary); margin: 0; font-size: 1.25rem;">Categories List</h2>
+    <a href="{{ url_for('category.add_category') }}" class="btn btn-primary" style="width: auto; padding: 0.5rem 1rem; font-size: 0.85rem;">
+        
+        Add Category
+    </a>
+</div>
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Item Name</th>
+                <th>Description</th>
+                <th>Items Count</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for category in categories %}
+            <tr>
+                <td>{{ category.name }}</td>
+                <td>{{ category.description or '-' }}</td>
+                <td>
+                    <span class="stock-badge">
+                        {{ category_counts.get(category.id, 0) }}
+                    </span>
+                </td>
+                <td class="action-buttons">
+                    <a href="{{ url_for('category.edit_category', id=category.id) }}" class="icon-btn icon-btn-edit" title="Edit Category">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                    </a>
+                    
+                    <form method="POST" action="{{ url_for('category.delete_category', id=category.id) }}" style="display:inline; margin:0;" onsubmit="return confirm('Are you sure you want to delete this category?');">
+                        <button type="submit" class="icon-btn icon-btn-delete" title="Delete Category">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                <line x1="10" y1="11" x2="10" y2="17"></line>
+                                <line x1="14" y1="11" x2="14" y2="17"></line>
+                            </svg>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
