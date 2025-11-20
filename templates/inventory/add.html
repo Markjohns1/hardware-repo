@@ -12,7 +12,13 @@
         
         <div class="form-group">
             <label for="category">Category</label>
-            <input type="text" id="category" name="category" required>
+            <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                {% for cat in categories %}
+                <option value="{{ cat.name }}">{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+            <small>Don't see your category? <a href="{{ url_for('category.add_category') }}" style="color: var(--primary-blue);">Add new category</a></small>
         </div>
         
         <div class="form-row">
@@ -33,8 +39,19 @@
         </div>
         
         <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Add Item</button>
-            <a href="{{ url_for('inventory.list_items') }}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                Add Item
+            </button>
+            <a href="{{ url_for('inventory.list_items') }}" class="btn btn-secondary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+                Cancel
+            </a>
         </div>
     </form>
 </div>
