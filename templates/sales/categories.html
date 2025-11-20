@@ -29,14 +29,14 @@
             <div class="stat-label">Total Sales</div>
         </div>
         <div class="stat-card">
-            <div class="stat-value">${{ "%.2f"|format(categories|sum(attribute='total_revenue')) }}</div>
+            <div class="stat-value">KSHs. {{ "%.2f"|format(categories|sum(attribute='total_revenue')) }}</div>
             <div class="stat-label">Total Revenue</div>
         </div>
     </div>
 
     <div class="sales-categories" id="categoriesContainer">
         {% for data in categories %}
-        <div class="category-card" onclick="showCategoryDetail('{{ data.category.name }}')">
+        <div class="category-card">
             <div class="category-header">
                 <div class="category-title">
                     <h3>{{ data.category.name }}</h3>
@@ -48,7 +48,7 @@
             <div class="category-stats">
                 <div class="stat-item">
                     <span class="stat-label">Revenue</span>
-                    <span class="revenue">${{ "%.2f"|format(data.total_revenue) }}</span>
+                    <span class="revenue">KSHs. {{ "%.2f"|format(data.total_revenue) }}</span>
                 </div>
                 <div class="stat-item">
                     <span class="stat-label">Items</span>
@@ -69,10 +69,7 @@
                 </div>
             </div>
             {% endif %}
-            
-            <div class="category-action">
-                <span class="view-details">View details</span>
-            </div>
+    
         </div>
         {% endfor %}
     </div>

@@ -41,11 +41,11 @@
         <div class="mobile-card-body">
             <div class="mobile-card-field">
                 <span class="mobile-card-label">Buy Price</span>
-                <span class="mobile-card-value price">${{ "%.2f"|format(item.buying_price) }}</span>
+                <span class="mobile-card-value price">KSHs. {{ "%.2f"|format(item.buying_price) }}</span>
             </div>
             <div class="mobile-card-field">
                 <span class="mobile-card-label">Sell Price</span>
-                <span class="mobile-card-value price">${{ "%.2f"|format(item.selling_price) }}</span>
+                <span class="mobile-card-value price">KSHs. {{ "%.2f"|format(item.selling_price) }}</span>
             </div>
             <div class="mobile-card-field">
                 <span class="mobile-card-label">Stock</span>
@@ -53,7 +53,7 @@
             </div>
             <div class="mobile-card-field">
                 <span class="mobile-card-label">Profit/Unit</span>
-                <span class="mobile-card-value profit">${{ "%.2f"|format(item.selling_price - item.buying_price) }}</span>
+                <span class="mobile-card-value profit">KSHs. {{ "%.2f"|format(item.selling_price - item.buying_price) }}</span>
             </div>
         </div>
         
@@ -104,14 +104,14 @@
             <tr class="{% if item.quantity <= 5 %}low-stock{% endif %}">
                 <td>{{ item.name }}</td>
                 <td>{{ item.category }}</td>
-                <td>${{ "%.2f"|format(item.buying_price) }}</td>
-                <td>${{ "%.2f"|format(item.selling_price) }}</td>
+                <td>KSHs. {{ "%.2f"|format(item.buying_price) }}</td>
+                <td>KSHs. {{ "%.2f"|format(item.selling_price) }}</td>
                 <td>
                     <span class="stock-badge {% if item.quantity <= 5 %}stock-low{% endif %}">
                         {{ item.quantity }}
                     </span>
                 </td>
-                <td>${{ "%.2f"|format(item.selling_price - item.buying_price) }}</td>
+                <td>KSHs. {{ "%.2f"|format(item.selling_price - item.buying_price) }}</td>
                 <td class="action-buttons">
                     <!-- EDIT ICON BUTTON -->
                     <a href="{{ url_for('inventory.edit_item', id=item.id) }}" class="icon-btn icon-btn-edit" title="Edit Item">

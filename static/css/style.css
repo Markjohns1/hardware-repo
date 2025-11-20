@@ -121,7 +121,6 @@ body {
     left: -100%;
     top: 60px;
     flex-direction: column;
-
     background: rgba(26, 26, 26, 0.98);
     backdrop-filter: blur(12px);
     width: 280px;
@@ -199,10 +198,11 @@ body {
     display: flex;
     flex-direction: column;
     cursor: pointer;
-    padding: 0.5rem;
-    border-radius: 8px;
+    padding: 0.2rem;
+    border-radius: 2px;
     transition: background 0.2s;
     z-index: 1001;
+    background-color: blueviolet;
 }
 
 .hamburger:hover {
@@ -247,12 +247,12 @@ body {
     flex-shrink: 0;
 }
 
-/* BUTTONS */
+/* BUTTONS - Action-Based Color System */
 .btn {
-    padding: 0.75rem 1.5rem;
+    padding: 0.625rem 1.25rem;
     border: none;
-    border-radius: 10px;
-    font-size: 0.9rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
@@ -262,51 +262,197 @@ body {
     gap: 0.5rem;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     width: 100%;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
+    position: relative;
+    overflow: hidden;
 }
 
 .btn svg {
     width: 18px;
     height: 18px;
     stroke-width: 2;
+    transition: transform 0.2s;
 }
 
+.btn:hover svg {
+    transform: scale(1.1);
+}
+
+/* PRIMARY - Blue - Main actions (Add Item, Submit, Save) */
 .btn-primary {
-    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
     color: white;
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
 }
 
 .btn-primary:hover {
-    transform: translateY(-0.8px);
-    box-shadow: var(--shadow-lg), var(--glow-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
 }
 
 .btn-primary:active {
     transform: translateY(0);
 }
 
+/* SECONDARY - Gray - Cancel, Back, Neutral actions */
 .btn-secondary {
-    background: var(--bg-tertiary);
+    background: rgba(38, 38, 38, 0.6);
     color: var(--text-primary);
-    border: 1px solid var(--border-medium);
+    border: 1.5px solid var(--border-medium);
+    backdrop-filter: blur(10px);
 }
 
 .btn-secondary:hover {
-    background: var(--bg-hover);
-    border-color: var(--border-medium);
+    background: rgba(45, 45, 45, 0.8);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
 }
 
-.btn-danger {
-    background: var(--accent-danger);
+.btn-secondary:active {
+    transform: translateY(0);
+}
+
+/* SUCCESS - Green - Record Sale, Complete, Confirm */
+.btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
     color: white;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-success::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-success:hover::before {
+    left: 100%;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+}
+
+.btn-success:active {
+    transform: translateY(0);
+}
+
+/* DANGER - Red - Delete, Remove, Critical actions */
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 10px;
+    background: var(--accent-danger);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.btn-danger:hover::before {
+    opacity: 0.4;
+    animation: pulse-ring 1.5s infinite;
+}
+
+@keyframes pulse-ring {
+    0% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.2;
+    }
+    100% {
+        transform: scale(1.1);
+        opacity: 0;
+    }
 }
 
 .btn-danger:hover {
-    background: #dc2626;
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
 }
 
+.btn-danger:active {
+    transform: translateY(0);
+}
+
+/* WARNING - Orange - Caution, Low Stock Alert actions */
+.btn-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.btn-warning:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+}
+
+.btn-warning:active {
+    transform: translateY(0);
+}
+
+/* INFO - Purple - View Details, More Info */
+.btn-info {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.btn-info:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+}
+
+.btn-info:active {
+    transform: translateY(0);
+}
+
+/* EDIT - Cyan/Teal - Edit, Modify actions */
+.btn-edit {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+.btn-edit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.5);
+}
+
+.btn-edit:active {
+    transform: translateY(0);
+}
 /* Icon Buttons */
 .icon-btn {
     display: inline-flex;
@@ -475,7 +621,6 @@ body {
 .form-group textarea {
     width: 100%;
     padding: 0.875rem 1rem;
-    border: 1px solid var(--border-medium);
     border-radius: 10px;
     font-size: 0.95rem;
     font-family: inherit;
@@ -494,7 +639,6 @@ body {
 .form-group select:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: var(--accent-primary);
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
     background: var(--bg-tertiary);
     transform: translateY(-1px);
@@ -552,12 +696,12 @@ body {
 
 /* ALERTS */
 .alert {
-    padding: 1rem 1.25rem;
+    padding: 1rem 1.2rem;
     margin-bottom: 1rem;
-    border-radius: 10px;
+    border-radius: 3px;
     font-size: 0.9rem;
     line-height: 1.5;
-    border-left: 4px solid;
+    border-left: 0.8px solid;
     animation: slideIn 0.3s ease-out;
 }
 
@@ -668,13 +812,27 @@ body {
     flex-wrap: wrap;
 }
 
+/* FIX: Mobile sales page alignment */
+@media (max-width: 767px) {
+    .header-actions {
+        width: 100%;
+    }
+
+    
+    .header-actions .btn {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+
 .dashboard-section {
     background: var(--bg-card);
     padding: 1.25rem;
-    border-radius: 16px;
+    border-radius: 12px;
     box-shadow: var(--shadow-md);
     border: 1px solid var(--border-subtle);
-    margin-bottom: 2rem;
+    margin-bottom: 0;
+    width: 100%;
 }
 
 .dashboard-section h2 {
@@ -750,7 +908,7 @@ body {
 .stat-value {
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--text-primary);
+    color: green;
     margin-bottom: 0.5rem;
     line-height: 1;
     letter-spacing: -0.02em;
@@ -865,13 +1023,19 @@ body {
 /* CARDS - Mobile friendly */
 .mobile-cards {
     display: grid;
-    grid-template-columns: 1fr;
     gap: 1rem;
+    max-width: 1200px;       /* optional: container max width */
+    margin-left: auto;
+    margin-right: auto;      /* center the container */
+    
+    /* Responsive columns 
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));*/
 }
+
 
 .mobile-card {
     background: var(--bg-card);
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 1rem;
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border-subtle);
@@ -897,7 +1061,7 @@ body {
 }
 
 .mobile-card:hover {
-    transform: translateX(1.5px);
+    transform: translateX(0.5px);
     box-shadow: var(--shadow-md);
     border-color: var(--border-medium);
 }
@@ -1009,7 +1173,7 @@ body {
     border: 1px solid var(--border-subtle);
     border-radius: 6px;
     padding: 1.25rem;
-    cursor: pointer;
+   
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: var(--shadow-md);
     position: relative;
@@ -1087,14 +1251,6 @@ body {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-}
-
-.stat-label {
-    font-size: 0.7rem;
-    color: var(--text-tertiary);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
 .revenue {
@@ -1203,7 +1359,7 @@ body {
     width: 100%;
     border-collapse: collapse;
     background: var(--bg-card);
-    border-radius: 12px;
+    border-radius: px;
     overflow: hidden;
     box-shadow: var(--shadow-md);
     border: 1px solid var(--border-subtle);
@@ -1265,6 +1421,26 @@ body {
     background: rgba(239, 68, 68, 0.1);
     color: var(--accent-danger);
     border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* DASHBOARD ROW - for side by side sections */
+.dashboard-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+/* MOBILE - Stack vertically */
+@media (max-width: 767px) {
+    .dashboard-row {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+    
+    .dashboard-section {
+        padding: 1rem;
+    }
 }
 
 /* ============================================
@@ -1332,7 +1508,7 @@ body {
     /* Buttons - auto width on desktop */
     .btn {
         width: auto;
-        min-width: 140px;
+        min-width: 120px;
     }
 
     /* Forms */
@@ -1364,11 +1540,20 @@ body {
         font-size: 2.5rem;
     }
 
+    .page-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-actions {
+        width: auto;
+    }
+
     .stats-grid {
         grid-template-columns: repeat(4, 1fr);
         gap: 1.25rem;
     }
-
 
     .stat-card {
         padding: 1.5rem;
@@ -1399,18 +1584,17 @@ body {
         font-size: 1rem;
     }
 
-    .page-header {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-    }
-
     .dashboard-section {
         padding: 2rem;
     }
 
     .dashboard-section h2 {
         font-size: 1.25rem;
+    }
+
+    .dashboard-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
     }
 
     /* Tables - better spacing on desktop */
@@ -1464,11 +1648,6 @@ body {
     /* Search */
     .search-container {
         max-width: 400px;
-    }
-
-    /* Header Actions */
-    .header-actions {
-        width: auto;
     }
 
     /* Empty State */

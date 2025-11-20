@@ -36,7 +36,7 @@
                 </svg>
             </div>
             <h3>Total Sales</h3>
-            <div class="stat-number" style="color: green; font-size: 18px;">KSHS. {{ "%.2f"|format(total_sales) }}</div>
+            <div class="stat-number" style="color: green; font-size: 18px;">KSHs. {{ "%.2f"|format(total_sales) }}</div>
         </div>
         
         <div class="stat-card">
@@ -97,7 +97,7 @@
                         <tr>
                             <td>{{ item.name }}</td>
                             <td>{{ item.total_sold }}</td>
-                            <td>KSHS. {{ "%.2f"|format(item.revenue) }}</td>
+                            <td>KSHs. {{ "%.2f"|format(item.revenue) }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -132,7 +132,7 @@
                         <tr>
                             <td>{{ sale.item.name if sale.item else 'Unknown Item' }}</td>
                             <td>{{ sale.quantity_sold }}</td>
-                            <td>KSHS.{{ "%.2f"|format(sale.total_price) }}</td>
+                            <td>KSHs.{{ "%.2f"|format(sale.total_price) }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
